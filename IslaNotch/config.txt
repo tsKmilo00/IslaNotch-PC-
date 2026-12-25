@@ -1,0 +1,9 @@
+soloSpotify=False
+pildora=False
+permisos=True
+permisoVoz=True
+permisoEnergia=True
+permisoApps=True
+ocultarPantallaCompleta=True
+abrirAlPasar=True
+posicion=0

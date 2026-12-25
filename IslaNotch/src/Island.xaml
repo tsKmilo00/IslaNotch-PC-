@@ -1,0 +1,180 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="White" TextElement.FontFamily="Segoe UI Variable Display, Segoe UI">
+  <Grid.Resources>
+    <Style x:Key="IconButton" TargetType="Button">
+      <Setter Property="Width" Value="32"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bg" Background="Transparent" CornerRadius="16">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="#26FFFFFF"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Background" Value="#40FFFFFF"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.3"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="SliderPart" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RepeatButton">
+            <Grid Background="Transparent">
+              <Border Height="4" Background="{TemplateBinding Background}" CornerRadius="2"/>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="ThinSlider" TargetType="Slider">
+      <Setter Property="Minimum" Value="0"/>
+      <Setter Property="Maximum" Value="1"/>
+      <Setter Property="Height" Value="16"/>
+      <Setter Property="IsMoveToPointEnabled" Value="True"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Slider">
+            <Track x:Name="PART_Track">
+              <Track.DecreaseRepeatButton>
+                <RepeatButton Style="{StaticResource SliderPart}" Background="White" Command="Slider.DecreaseLarge"/>
+              </Track.DecreaseRepeatButton>
+              <Track.Thumb>
+                <Thumb Focusable="False">
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb"><Ellipse Width="10" Height="10" Fill="White"/></ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+              <Track.IncreaseRepeatButton>
+                <RepeatButton Style="{StaticResource SliderPart}" Background="#40FFFFFF" Command="Slider.IncreaseLarge"/>
+              </Track.IncreaseRepeatButton>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Grid.Resources>
+
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top">
+  <!-- Tamaño general de la isla: 1.0 es el chico, sube o baja este número. -->
+  <StackPanel.LayoutTransform>
+    <ScaleTransform ScaleX="1.14" ScaleY="1.14"/>
+  </StackPanel.LayoutTransform>
+  <Path x:Name="EarLeft" VerticalAlignment="Top" Fill="#FF0A0A0C" Data="M0,0 L10,0 L10,10 C10,4.5 5.5,0 0,0 Z"/>
+  <Border x:Name="Island" Width="170" Height="30" VerticalAlignment="Top" CornerRadius="0,0,15,15"
+          Background="#FF0A0A0C" BorderBrush="#30FFFFFF">
+    <Grid ClipToBounds="True">
+
+      <!-- Compacta -->
+      <Grid x:Name="Compact" Height="28" VerticalAlignment="Top" Margin="6,0,8,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Border x:Name="CompactArtBox" Width="20" Height="20" CornerRadius="10" Background="#22FFFFFF" Visibility="Collapsed">
+          <Grid>
+            <TextBlock Text="&#xE8D6;" FontFamily="Segoe MDL2 Assets" FontSize="9" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Ellipse x:Name="CompactArt"/>
+          </Grid>
+        </Border>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <TextBlock x:Name="CompactTime" FontSize="12.5" FontWeight="SemiBold" Text="00:00"/>
+          <TextBlock x:Name="CompactDate" FontSize="11.5" Foreground="#A6FFFFFF" Margin="8,1,0,0"/>
+        </StackPanel>
+        <StackPanel x:Name="Bars" Grid.Column="2" Width="20" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Height="14" Visibility="Collapsed">
+          <Rectangle Width="2.5" Height="3" Margin="1,0" RadiusX="1.2" RadiusY="1.2" Fill="#1ED760" VerticalAlignment="Center"/>
+          <Rectangle Width="2.5" Height="3" Margin="1,0" RadiusX="1.2" RadiusY="1.2" Fill="#1ED760" VerticalAlignment="Center"/>
+          <Rectangle Width="2.5" Height="3" Margin="1,0" RadiusX="1.2" RadiusY="1.2" Fill="#1ED760" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- Expandida -->
+      <StackPanel x:Name="Expanded" Width="312" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,8,0,4" Opacity="0" Visibility="Collapsed">
+        <DockPanel>
+          <Button x:Name="Mic" DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE720;" ToolTip="Comando de voz (Ctrl+Alt+H)"/>
+          <TextBlock x:Name="BatteryText" DockPanel.Dock="Right" FontSize="11" Foreground="#A6FFFFFF" VerticalAlignment="Center" Margin="0,0,6,0"/>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock x:Name="BigTime" FontSize="23" FontWeight="SemiBold" Text="00:00" VerticalAlignment="Center"/>
+            <TextBlock x:Name="BigDate" FontSize="11" Foreground="#A6FFFFFF" Margin="8,3,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+        </DockPanel>
+
+        <TextBlock x:Name="VoiceText" FontSize="12" Foreground="#FF8AB4FF" TextWrapping="Wrap" Margin="0,2,0,4" Visibility="Collapsed"/>
+
+        <DockPanel x:Name="Confirm" Margin="0,0,0,6" Visibility="Collapsed">
+          <Button x:Name="CancelPower" DockPanel.Dock="Right" Cursor="Hand" Focusable="False" Content="Cancelar" Foreground="White">
+            <Button.Template>
+              <ControlTemplate TargetType="Button">
+                <Border x:Name="bg" Background="#33FFFFFF" CornerRadius="12" Padding="14,4">
+                  <ContentPresenter/>
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="#59FFFFFF"/></Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Button.Template>
+          </Button>
+          <TextBlock x:Name="ConfirmText" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <StackPanel x:Name="MediaPanel" Visibility="Collapsed">
+          <DockPanel Margin="0,4,0,0">
+            <Border Width="42" Height="42" CornerRadius="8" Background="#22FFFFFF" Margin="0,0,10,0">
+              <Grid>
+                <TextBlock Text="&#xE8D6;" FontFamily="Segoe MDL2 Assets" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Border x:Name="BigArt" CornerRadius="8"/>
+              </Grid>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Name="TitleText" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+              <TextBlock x:Name="ArtistText" FontSize="11" Foreground="#A6FFFFFF" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+          </DockPanel>
+          <DockPanel Margin="0,4,0,0">
+            <TextBlock x:Name="PosText" Width="32" FontSize="10" Foreground="#A6FFFFFF" Text="0:00" VerticalAlignment="Center"/>
+            <TextBlock x:Name="DurText" DockPanel.Dock="Right" Width="32" TextAlignment="Right" FontSize="10" Foreground="#A6FFFFFF" Text="0:00" VerticalAlignment="Center"/>
+            <Slider x:Name="Progress" Style="{StaticResource ThinSlider}" Margin="6,0"/>
+          </DockPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="Shuffle" Style="{StaticResource IconButton}" Content="&#xE8B1;" ToolTip="Aleatorio" Margin="5,0"/>
+            <Button x:Name="Prev" Style="{StaticResource IconButton}" Content="&#xE892;" ToolTip="Anterior" Margin="5,0"/>
+            <Button x:Name="PlayPause" Style="{StaticResource IconButton}" Content="&#xE768;" FontSize="18" ToolTip="Reproducir / pausar" Margin="5,0"/>
+            <Button x:Name="Next" Style="{StaticResource IconButton}" Content="&#xE893;" ToolTip="Siguiente" Margin="5,0"/>
+            <Button x:Name="Repeat" Style="{StaticResource IconButton}" Content="&#xE8EE;" ToolTip="Repetir" Margin="5,0"/>
+          </StackPanel>
+        </StackPanel>
+
+        <DockPanel Margin="0,6,0,0">
+          <Button x:Name="Mute" Style="{StaticResource IconButton}" Width="24" Height="22" FontSize="13" Content="&#xE767;" ToolTip="Silenciar"/>
+          <TextBlock x:Name="VolText" DockPanel.Dock="Right" Width="32" TextAlignment="Right" FontSize="10" Foreground="#A6FFFFFF" VerticalAlignment="Center"/>
+          <Slider x:Name="Volume" Style="{StaticResource ThinSlider}" Margin="8,0,6,0"/>
+        </DockPanel>
+
+        <DockPanel x:Name="BrightPanel" Margin="0,4,0,2">
+          <TextBlock Width="24" Height="18" TextAlignment="Center" Text="&#xE706;" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center" ToolTip="Brillo"/>
+          <TextBlock x:Name="BrightText" DockPanel.Dock="Right" Width="32" TextAlignment="Right" FontSize="10" Foreground="#A6FFFFFF" VerticalAlignment="Center"/>
+          <Slider x:Name="Bright" Style="{StaticResource ThinSlider}" Maximum="100" Margin="8,0,6,0"/>
+        </DockPanel>
+      </StackPanel>
+    </Grid>
+  </Border>
+  <Path x:Name="EarRight" VerticalAlignment="Top" Fill="#FF0A0A0C" Data="M0,0 L10,0 C4.5,0 0,4.5 0,10 Z"/>
+  </StackPanel>
+</Grid>

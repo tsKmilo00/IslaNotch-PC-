@@ -1,0 +1,94 @@
+﻿ISLANOTCH - GUÍA DE INSTALACIÓN
+================================
+
+Una isla flotante para Windows, parecida a la Dynamic Island del iPhone.
+
+
+1. QUÉ NECESITAS
+----------------
+- Windows 10 (versión 1809 o posterior) o Windows 11.
+- Para los comandos de voz: un micrófono y el reconocimiento de voz en
+  español de Windows.
+- No necesitas permisos de administrador ni instalar otros programas.
+
+
+2. INSTALACIÓN
+--------------
+No hay instalador. Basta con un solo archivo: IslaFlotante.exe
+
+  1) Crea una carpeta, por ejemplo IslaNotch, en tu Escritorio o en
+     Documentos. No uses "Archivos de programa", porque la app necesita
+     guardar sus ajustes en su carpeta.
+  2) Copia IslaFlotante.exe dentro de esa carpeta. Si te lo enviaron
+     comprimido (.zip), extráelo antes.
+  3) Haz doble clic en IslaFlotante.exe.
+  4) Si aparece "Windows protegió su PC", se debe a que el programa no está
+     firmado. Si confías en quien te lo envió, pulsa "Más información" y
+     luego "Ejecutar de todas formas".
+  5) Se abre la ventana de permisos. Marca lo que quieras permitir y pulsa
+     "Aceptar". Con "Salir" la app se cierra sin instalar nada.
+
+La isla aparecerá arriba, al centro de la pantalla.
+
+
+3. PERMISOS
+-----------
+- Usar el micrófono: necesario para cualquier comando de voz.
+- Apagar, reiniciar y bloquear por voz.
+- Abrir aplicaciones por voz.
+- Iniciar junto con Windows.
+
+Para cambiarlos: clic derecho sobre la isla > Permisos.
+Volumen, brillo y música funcionan sin ninguno de ellos.
+
+
+4. CÓMO SE USA
+--------------
+- Pasa el mouse por encima para abrirla.
+- Gira la rueda del mouse sobre la isla para subir o bajar el volumen.
+- Arrástrala hacia los lados para cambiarla de lugar.
+- Los controles de música aparecen solo si hay un reproductor abierto.
+- Clic derecho: permisos, forma de píldora, mostrar solo Spotify, ocultar en
+  pantalla completa, iniciar con Windows, volver al centro y salir.
+
+
+5. COMANDOS DE VOZ
+------------------
+Pulsa el micrófono o Ctrl+Alt+H y di:
+
+  Equipo:    "apagar", "reiniciar", "bloquear", "cancelar"
+  Apps:      "abrir Spotify", "abrir Chrome", "abre Discord"
+  Música:    "pausa", "siguiente", "anterior"
+  Volumen:   "subir volumen", "bajar volumen", "silenciar"
+  Brillo:    "subir brillo", "bajar brillo"
+
+Apagar y reiniciar esperan 10 segundos. Di "cancelar" o pulsa el botón para
+detenerlos.
+
+
+6. SI ALGO FALLA
+----------------
+- No aparece la isla: revisa que la ventana de permisos no esté detrás de
+  otra. En pantalla completa la isla se oculta.
+- El micrófono no funciona: en Configuración > Privacidad y seguridad >
+  Micrófono, permite el acceso a las aplicaciones de escritorio.
+- Dice que falta el reconocimiento de voz: en Configuración > Hora e idioma,
+  agrega la función de voz del idioma Español y vuelve a abrir la app.
+- No aparece el brillo: la pantalla no permite cambiarlo desde Windows, algo
+  normal en monitores externos.
+- Otros errores: quedan anotados en el archivo errores.log, junto al programa.
+
+
+7. DESINSTALAR
+--------------
+  1) Clic derecho sobre la isla y desmarca "Iniciar con Windows".
+  2) Clic derecho > Salir.
+  3) Borra la carpeta.
+
+
+8. PARA COMPARTIRLA O MODIFICARLA
+---------------------------------
+- Para compartirla, envía solo IslaFlotante.exe y esta guía. No envíes
+  config.txt ni errores.log: son tus ajustes y tus registros.
+- Si cambias el código de la carpeta src, haz doble clic en
+  "Compilar y abrir.bat" (Windows de 64 bits).
